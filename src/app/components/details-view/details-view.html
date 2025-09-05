@@ -1,0 +1,14 @@
+<div class="details-container" *ngIf="item">
+  <div class="details-card">
+    <h2 class="details-name">{{ item.name }}</h2>
+    <div class="details-info">
+      <div class="detail-row" *ngFor="let field of item | keyvalue">
+        <ng-container *ngIf="field.key !== 'name'">
+          <span class="detail-label">{{ field.key}} - </span>
+          <span class="detail-value">{{ field.value }}</span>
+        </ng-container>
+      </div>
+    </div>
+    <button class="back-btn" (click)="goBack()">Back</button>
+  </div>
+</div>
